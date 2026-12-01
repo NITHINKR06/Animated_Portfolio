@@ -6,7 +6,6 @@ import {
   Services,
   DigitalWorldCanvas,
   Hero,
-  IdentityScene,
   SystemScene,
   ExperienceScene,
   EducationScene,
@@ -84,10 +83,7 @@ function PortfolioHome() {
             {/* SCENE 01: HERO THEATRICAL STAGE */}
             <Hero onResumeClick={openResume} onProjectClick={openProject} />
 
-            {/* SCENE 02: IDENTITY */}
-            <IdentityScene />
-
-            {/* SCENE 03: SYSTEM */}
+            {/* SCENE 02: SYSTEM */}
             <SystemScene />
 
             {/* SCENE 04: EXPERIENCE */}

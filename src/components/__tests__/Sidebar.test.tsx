@@ -16,7 +16,6 @@ describe('Sidebar', () => {
     [
       'Services',
       'Home',
-      'About',
       'Skills',
       'Experience',
       'Education',

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Home,
-  User,
   Cpu,
   Briefcase,
   GraduationCap,
@@ -22,7 +21,6 @@ interface MobileNavProps {
 
 const navItems = [
   { label: 'Home', href: '#home', icon: Home },
-  { label: 'About', href: '#about', icon: User },
   { label: 'Skills', href: '#skills', icon: Cpu },
   { label: 'Experience', href: '#experience', icon: Briefcase },
   { label: 'Education', href: '#education', icon: GraduationCap },
@@ -61,7 +59,6 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
       // Active section calculation
       const sectionIds = [
         'home',
-        'about',
         'skills',
         'experience',
         'education',

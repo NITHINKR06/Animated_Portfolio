@@ -20,7 +20,6 @@ export { ThreeDSkillsTree } from './ThreeDSkillsTree';
 export { ThemeProvider } from './ThemeProvider';
 export { DigitalWorldCanvas } from './canvas/DigitalWorldCanvas';
 export { ArrivalScene } from './cinematic/ArrivalScene';
-export { IdentityScene } from './cinematic/IdentityScene';
 export { SystemScene } from './cinematic/SystemScene';
 export { JourneyScene } from './cinematic/JourneyScene';
 export { ExperienceScene } from './cinematic/ExperienceScene';

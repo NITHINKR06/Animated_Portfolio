@@ -965,14 +965,14 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
     };
   }, []);
 
-  // Handle smooth scroll to Scene 02 (IdentityScene / About)
-  const scrollToAbout = (e: React.MouseEvent) => {
+  // Handle smooth scroll to next section (Skills)
+  const scrollToSkills = (e: React.MouseEvent) => {
     e.preventDefault();
-    const target = document.getElementById('about') || document.getElementById('identity');
+    const target = document.getElementById('skills');
     if (target) {
       window.dispatchEvent(
         new CustomEvent('lenis-scroll-to', {
-          detail: { target: '#about' },
+          detail: { target: '#skills' },
         }),
       );
       target.scrollIntoView({ behavior: 'smooth' });
@@ -1306,8 +1306,8 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
             style={{ '--d': '.85s' } as React.CSSProperties}
           >
             <a
-              href="#about"
-              onClick={scrollToAbout}
+              href="#skills"
+              onClick={scrollToSkills}
               className="stage-btn primary"
             >
               See the work <span aria-hidden="true">↓</span>

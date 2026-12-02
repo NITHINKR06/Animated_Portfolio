@@ -10,7 +10,6 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Home,
-  User,
   Cpu,
   Briefcase,
   GraduationCap,
@@ -36,7 +35,6 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Services', href: '/services', icon: Sparkles, isRoute: true },
   { label: 'Home', href: '#home', icon: Home },
-  { label: 'About', href: '#about', icon: User },
   { label: 'Skills', href: '#skills', icon: Cpu },
   { label: 'Experience', href: '#experience', icon: Briefcase },
   { label: 'Education', href: '#education', icon: GraduationCap },
@@ -58,7 +56,6 @@ export function Sidebar({ onResumeClick }: SidebarProps) {
     const onScroll = () => {
       const sectionIds = [
         'home',
-        'about',
         'skills',
         'experience',
         'education',

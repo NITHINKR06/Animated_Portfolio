@@ -109,11 +109,11 @@ export function ArrivalScene({ onResumeClick, onExploreClick }: ArrivalSceneProp
       onExploreClick();
       return;
     }
-    const target = document.getElementById('about') || document.getElementById('identity');
+    const target = document.getElementById('skills');
     if (target) {
       window.dispatchEvent(
         new CustomEvent('lenis-scroll-to', {
-          detail: { target: '#about' },
+          detail: { target: '#skills' },
         }),
       );
     }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import {
@@ -13,8 +13,7 @@ import {
   ProjectsScene,
   CertificationScene,
   ContactScene,
-  Sidebar,
-  MobileNav,
+  NavMenu,
 } from './components';
 const ResumeModal = lazy(() =>
   import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal })),
@@ -41,22 +40,8 @@ function ScrollToTop() {
   return null;
 }
 
-function PortfolioHome() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const isOnResumePage = location.pathname === '/resume';
+function PortfolioHome({ onResumeClick }: { onResumeClick: () => void }) {
   const isMobile = useIsMobile(768);
-
-  // ── resume modal ─────────────────────────────────────
-  const [isResumeOpen, setIsResumeOpen] = useState<boolean>(isOnResumePage);
-  const openResume = () => {
-    setIsResumeOpen(true);
-    if (!isOnResumePage && !isMobile) navigate('/resume');
-  };
-  const closeResume = () => {
-    setIsResumeOpen(false);
-    if (isOnResumePage && !isMobile) navigate('/');
-  };
 
   // ── project modal ────────────────────────────────────
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -69,20 +54,16 @@ function PortfolioHome() {
     <>
       {isMobile ? (
         /* ── Minimal Responsive Mobile Experience (No 3D Wall or Train) ── */
-        <MobilePortfolio onResumeClick={openResume} onProjectClick={openProject} />
+        <MobilePortfolio onResumeClick={onResumeClick} onProjectClick={openProject} />
       ) : (
         <>
           {/* ── Persistent Continuous Three.js Digital World ──── */}
           <DigitalWorldCanvas />
 
-          {/* ── Restored Vertical Left Sidebar & Mobile Navigation ── */}
-          <Sidebar onResumeClick={openResume} />
-          <MobileNav onResumeClick={openResume} />
-
           {/* ── Main Cinematic Experiential Pipeline ──────────── */}
           <main className="relative z-10 w-full overflow-x-clip">
             {/* SCENE 01: HERO THEATRICAL STAGE */}
-            <Hero onResumeClick={openResume} onProjectClick={openProject} />
+            <Hero onResumeClick={onResumeClick} onProjectClick={openProject} />
 
             {/* SCENE 02: IDENTITY */}
             <IdentityScene />
@@ -103,16 +84,12 @@ function PortfolioHome() {
             <CertificationScene />
 
             {/* SCENE 08: CONTACT */}
-            <ContactScene onResumeClick={openResume} />
+            <ContactScene onResumeClick={onResumeClick} />
           </main>
         </>
       )}
 
-      {/* ── Modals & Drawers ──────────────────────────────── */}
-      <Suspense fallback={null}>
-        <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
-      </Suspense>
-
+      {/* ── Project Modal ─────────────────────────────────── */}
       <Suspense fallback={null}>
         <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       </Suspense>
@@ -120,9 +97,129 @@ function PortfolioHome() {
   );
 }
 
+function MenuStage({ children }: { children: React.ReactNode }) {
+  const [stageState, setStageState] = useState<'closed' | 'entering' | 'open' | 'closing'>('closed');
+  const [snap, setSnap] = useState({ scrollY: 0, vh: 800 });
+  const timerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const clearPending = () => {
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+
+    const onToggle = (event: Event) => {
+      const detail = (event as CustomEvent<{ open: boolean; immediate?: boolean }>).detail;
+      clearPending();
+
+      if (detail.open) {
+        const reduced =
+          typeof window !== 'undefined' &&
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight || 800;
+        setSnap({ scrollY, vh });
+
+        if (reduced) {
+          setStageState('open');
+          return;
+        }
+
+        setStageState('entering');
+        rafRef.current = window.requestAnimationFrame(() => {
+          rafRef.current = window.requestAnimationFrame(() => {
+            setStageState('open');
+          });
+        });
+        return;
+      }
+
+      if (detail.immediate) {
+        setStageState('closed');
+        return;
+      }
+
+      setStageState((prev) => {
+        if (prev === 'closed') return 'closed';
+        timerRef.current = window.setTimeout(() => {
+          setStageState('closed');
+        }, 850);
+        return 'closing';
+      });
+    };
+
+    window.addEventListener('nav-menu-toggle', onToggle);
+    return () => {
+      clearPending();
+      window.removeEventListener('nav-menu-toggle', onToggle);
+    };
+  }, []);
+
+  const isActive = stageState !== 'closed';
+  const clipInset = `inset(${snap.scrollY}px 0px max(0px, calc(100% - ${snap.scrollY + snap.vh}px)) 0px round ${
+    stageState === 'open' ? '62px' : '0px'
+  })`;
+
+  const stageStyle: React.CSSProperties | undefined = isActive
+    ? {
+        position: 'relative',
+        zIndex: 55,
+        backgroundColor: '#F4F1EA',
+        transformOrigin: `50% ${snap.scrollY}px`,
+        transform:
+          stageState === 'open'
+            ? 'translate3d(0px, 22px, 0px) scale(0.42)'
+            : 'translate3d(0px, 0px, 0px) scale(1)',
+        clipPath: clipInset,
+        transition:
+          stageState === 'entering'
+            ? 'none'
+            : 'transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1)',
+        cursor: stageState === 'open' ? 'pointer' : undefined,
+      }
+    : undefined;
+
+  return (
+    <div
+      style={stageStyle}
+      onClick={() => {
+        if (stageState === 'open') {
+          window.dispatchEvent(new CustomEvent('nav-menu-request-close'));
+        }
+      }}
+    >
+      <div className={stageState === 'open' ? 'pointer-events-none select-none' : undefined}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [hasValidToken, setHasValidToken] = useState<boolean>(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isOnResumePage = location.pathname === '/resume';
+  const isMobile = useIsMobile(768);
+
+  const [isResumeOpen, setIsResumeOpen] = useState<boolean>(isOnResumePage);
+  const openResume = () => {
+    setIsResumeOpen(true);
+    if (!isOnResumePage && !isMobile) navigate('/resume');
+  };
+  const closeResume = () => {
+    setIsResumeOpen(false);
+    if (isOnResumePage && !isMobile) navigate('/');
+  };
 
   useLenis();
 
@@ -150,11 +247,17 @@ function App() {
       {hasValidToken && (
         <div className="relative">
           <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<PortfolioHome />} />
-            <Route path="/resume" element={<PortfolioHome />} />
-            <Route path="/services" element={<Services />} />
-          </Routes>
+          <NavMenu onResumeClick={openResume} />
+          <MenuStage>
+            <Routes>
+              <Route path="/" element={<PortfolioHome onResumeClick={openResume} />} />
+              <Route path="/resume" element={<PortfolioHome onResumeClick={openResume} />} />
+              <Route path="/services" element={<Services />} />
+            </Routes>
+          </MenuStage>
+          <Suspense fallback={null}>
+            <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
+          </Suspense>
         </div>
       )}
       <AnimatePresence>

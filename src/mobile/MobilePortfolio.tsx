@@ -6,7 +6,6 @@ import {
   EducationScene,
   ContactScene,
 } from '../components';
-import { MobileNav } from './MobileNav';
 import { MobileAbout } from './MobileAbout';
 import { MobileSkills } from './MobileSkills';
 import { MobileProjects } from './MobileProjects';
@@ -49,9 +48,6 @@ export function MobilePortfolio({ onResumeClick, onProjectClick }: MobilePortfol
 
   return (
     <div className="mobile-root">
-      {/* Mobile Navigation Bubble & Drawer with Smart Scroll Show/Hide */}
-      <MobileNav onResumeClick={onResumeClick} />
-
       {/* Main Single-Column Fluid Vertical Stream without overflow locks */}
       <main className="mobile-flow">
         {/* Scene 01: Hero Stage */}

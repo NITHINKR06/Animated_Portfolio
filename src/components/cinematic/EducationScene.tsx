@@ -17,7 +17,7 @@ export function EducationScene() {
   return (
     <section
       id="education"
-      className="relative min-h-screen w-full bg-[#F4F1EA] text-[#141414] py-24 px-6 md:px-16 border-t border-[rgba(20,20,20,0.08)]"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] py-20 md:py-28 px-6 md:px-16"
     >
       {/* SECTION IDENTIFIER HEADER */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 max-w-6xl mx-auto">

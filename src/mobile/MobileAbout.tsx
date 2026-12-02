@@ -88,7 +88,7 @@ export function MobileAbout() {
   return (
     <section
       id="about"
-      className="relative w-full bg-[#F4F1EA] text-[#141414] py-20 px-6 border-t border-[rgba(20,20,20,0.08)]"
+      className="relative w-full bg-[#ECE8DF] text-[#141414] py-20 px-6"
     >
       <div className="max-w-xl mx-auto flex flex-col gap-12">
         <div>

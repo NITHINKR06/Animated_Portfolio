@@ -5,6 +5,7 @@ import {
   ExperienceScene,
   EducationScene,
   ContactScene,
+  SectionTransition,
 } from '../components';
 import { MobileAbout } from './MobileAbout';
 import { MobileSkills } from './MobileSkills';
@@ -53,23 +54,42 @@ export function MobilePortfolio({ onResumeClick, onProjectClick }: MobilePortfol
         {/* Scene 01: Hero Stage */}
         <Hero onResumeClick={onResumeClick} onProjectClick={onProjectClick} />
 
+        <SectionTransition from="#F4F1EA" to="#ECE8DF" variant="ribbon-wave" />
+
         {/* Scene 02: Minimal Editorial About */}
         <MobileAbout />
+
+        <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave" />
 
         {/* Scene 03: Minimalist 2D Technical Skills */}
         <MobileSkills />
 
+        <SectionTransition from="#F4F1EA" to="#ECE8DF" variant="curve" />
+
         {/* Scene 04: Professional Experience Timeline */}
         <ExperienceScene />
+
+        <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave-alt" />
 
         {/* Scene 05: Academic Foundation */}
         <EducationScene />
 
+        <SectionTransition
+          from="#F4F1EA"
+          to="#ECE8DF"
+          variant="ribbon-wave"
+          items={['FEATURED DEPLOYMENTS', 'PRODUCTION SYSTEMS', 'SECURITY TOOLS', 'FULL-STACK BUILDS']}
+        />
+
         {/* Scene 06: Featured Deployments with 4-at-a-time Progressive Load (replaces 3D Train) */}
         <MobileProjects onProjectClick={onProjectClick} />
 
+        <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave" />
+
         {/* Scene 07: Accreditations 2-Column Grid with Progressive Load & Modal */}
         <MobileCertifications />
+
+        <SectionTransition from="#F4F1EA" to="#ECE8DF" variant="curve" />
 
         {/* Scene 08: Direct Transmission / Contact */}
         <ContactScene onResumeClick={onResumeClick} />

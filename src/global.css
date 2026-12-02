@@ -207,7 +207,23 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+@keyframes sectionRibbonScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.section-ribbon-track {
+  animation: sectionRibbonScroll 26s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .section-ribbon-track {
+    animation: none;
+  }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -60,7 +60,7 @@ export function ContactScene({ onResumeClick }: ContactSceneProps) {
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full bg-[#F4F1EA] text-[#141414] py-24 px-6 md:px-16 flex flex-col justify-between border-t border-[rgba(20,20,20,0.08)] overflow-hidden"
+      className="relative min-h-[82vh] w-full bg-[#ECE8DF] text-[#141414] py-20 md:py-28 px-6 md:px-16 flex flex-col justify-between overflow-hidden"
     >
       {/* Soft Ambient Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#D93829]/5 rounded-full blur-[140px] pointer-events-none" />

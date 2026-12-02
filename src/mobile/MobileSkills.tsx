@@ -26,7 +26,7 @@ export function MobileSkills() {
   return (
     <section
       id="skills"
-      className="relative w-full bg-[#F4F1EA] text-[#141414] py-16 px-4 border-t border-[rgba(20,20,20,0.08)]"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] py-16 px-4"
     >
       {/* Section Header */}
       <div className="mb-8">

@@ -146,7 +146,7 @@ export function CertificationScene() {
   return (
     <section
       id="certification"
-      className="relative min-h-screen w-full bg-[#F4F1EA] text-[#141414] py-24 px-6 md:px-16 border-t border-[rgba(20,20,20,0.08)] flex flex-col justify-center"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] py-20 md:py-28 px-6 md:px-16 flex flex-col justify-center"
     >
       <div className="max-w-6xl mx-auto w-full">
         {/* CENTERED DISPLAY HEADING WITH SUPERSCRIPT COUNT */}

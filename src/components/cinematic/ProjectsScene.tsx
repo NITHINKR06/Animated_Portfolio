@@ -428,7 +428,7 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
     <section
       id="projects"
       ref={containerRef}
-      className="relative w-full bg-[#F4F1EA] text-[#141414] overflow-hidden border-t border-[rgba(20,20,20,0.08)]"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] overflow-hidden"
     >
       <h2 className="sr-only">The Project Express — Cinematic 3D Train Portfolio</h2>
 
@@ -439,13 +439,37 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="relative min-h-screen w-full flex flex-col justify-center py-6 px-4 sm:px-8 lg:px-12 bg-[#F4F1EA]"
+            className="relative w-full flex flex-col justify-center bg-[#ECE8DF]"
           >
-            <TerminalArchivePanel
-              projects={allProjects}
-              onProjectClick={onProjectClick}
-              onReturnToTrain={handleReturnToTrain}
-            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 72"
+              preserveAspectRatio="none"
+              className="block w-full h-10 sm:h-14 md:h-16 -mt-px pointer-events-none select-none"
+            >
+              <path
+                d="M-4,-2 L1444,-2 L1444,28 C1180,68 920,8 640,42 C380,72 180,18 -4,44 Z"
+                fill="#F4F1EA"
+              />
+            </svg>
+            <div className="py-10 px-4 sm:px-8 lg:px-12">
+              <TerminalArchivePanel
+                projects={allProjects}
+                onProjectClick={onProjectClick}
+                onReturnToTrain={handleReturnToTrain}
+              />
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 72"
+              preserveAspectRatio="none"
+              className="block w-full h-10 sm:h-14 md:h-16 -mb-px pointer-events-none select-none"
+            >
+              <path
+                d="M-4,28 C260,68 520,8 820,42 C1080,72 1280,18 1444,38 L1444,74 L-4,74 Z"
+                fill="#F4F1EA"
+              />
+            </svg>
           </motion.div>
         ) : (
           <motion.div
@@ -455,6 +479,31 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
             exit={{ opacity: 0 }}
             className="relative w-full h-screen min-h-[600px]"
           >
+            {/* Top organic edge bridging #F4F1EA into the midnight 3D canvas */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 56"
+              preserveAspectRatio="none"
+              className="absolute top-0 left-0 right-0 z-20 w-full h-8 sm:h-11 md:h-14 -mt-px pointer-events-none select-none"
+            >
+              <path
+                d="M-4,-2 L1444,-2 L1444,22 C1160,54 880,6 600,32 C340,56 140,14 -4,34 Z"
+                fill="#F4F1EA"
+              />
+            </svg>
+
+            {/* Bottom organic edge bridging the midnight 3D canvas back into #F4F1EA */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1440 56"
+              preserveAspectRatio="none"
+              className="absolute bottom-0 left-0 right-0 z-20 w-full h-8 sm:h-11 md:h-14 -mb-px pointer-events-none select-none"
+            >
+              <path
+                d="M-4,24 C240,52 520,8 820,34 C1100,58 1300,14 1444,28 L1444,58 L-4,58 Z"
+                fill="#F4F1EA"
+              />
+            </svg>
             {/* Loading overlay — fades out when iframe loads */}
             <AnimatePresence>
               {!iframeLoaded && (

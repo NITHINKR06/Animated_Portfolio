@@ -14,6 +14,7 @@ import {
   CertificationScene,
   ContactScene,
   NavMenu,
+  SectionTransition,
 } from './components';
 const ResumeModal = lazy(() =>
   import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal })),
@@ -65,14 +66,22 @@ function PortfolioHome({ onResumeClick }: { onResumeClick: () => void }) {
             {/* SCENE 01: HERO THEATRICAL STAGE */}
             <Hero onResumeClick={onResumeClick} onProjectClick={openProject} />
 
+            <SectionTransition from="#F4F1EA" to="#ECE8DF" variant="ribbon-wave" />
+
             {/* SCENE 02: IDENTITY */}
             <IdentityScene />
+
+            <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave" />
 
             {/* SCENE 03: SYSTEM */}
             <SystemScene />
 
+            <SectionTransition from="#F4F1EA" to="#ECE8DF" variant="curve" />
+
             {/* SCENE 04: EXPERIENCE */}
             <ExperienceScene />
+
+            <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave-alt" />
 
             {/* SCENE 05: EDUCATION */}
             <EducationScene />
@@ -82,6 +91,18 @@ function PortfolioHome({ onResumeClick }: { onResumeClick: () => void }) {
 
             {/* SCENE 07: CERTIFICATION */}
             <CertificationScene />
+
+            <SectionTransition
+              from="#F4F1EA"
+              to="#ECE8DF"
+              variant="ribbon-wave"
+              items={[
+                'AVAILABLE FOR WORK',
+                'FULL-STACK & SECURITY',
+                'OPEN TO COLLABORATION',
+                "LET'S BUILD SOMETHING REMARKABLE",
+              ]}
+            />
 
             {/* SCENE 08: CONTACT */}
             <ContactScene onResumeClick={onResumeClick} />

@@ -991,6 +991,10 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
     >
       <style>{`
         .theatrical-hero .stage{position:absolute;inset:0;z-index:5;pointer-events:none}
+        .theatrical-hero.show-text .curtaincv{
+          -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);
+        }
         .theatrical-hero .cspot{position:absolute;inset:0;background:radial-gradient(28% 46% at 50% 78%,rgba(255,227,194,0.18),transparent 70%);transition:opacity .8s}
         .theatrical-hero .stage.open .cspot,
         .theatrical-hero .stage.opened .cspot{opacity:0}
@@ -1200,8 +1204,8 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         .theatrical-hero.done #col{opacity:1}
       `}</style>
 
-      {/* Stage Floor */}
-      <div className="absolute left-0 right-0 bottom-0 h-[24%] bg-gradient-to-t from-[#E5DFD2] via-[#ECE7DC] to-transparent z-[1] pointer-events-none">
+      {/* Stage Floor — softly blends down into the #F4F1EA canvas */}
+      <div className="absolute left-0 right-0 bottom-0 h-[24%] bg-gradient-to-t from-[#F4F1EA] via-[#ECE7DC]/65 to-transparent z-[1] pointer-events-none">
         <div
           className="absolute inset-0 opacity-20"
           style={{
@@ -1212,6 +1216,12 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
           }}
         />
       </div>
+
+      {/* Bottom Edge Feather — prevents hard horizontal cut into the next section */}
+      <div
+        aria-hidden="true"
+        className="absolute left-0 right-0 bottom-0 h-16 bg-gradient-to-b from-transparent via-[#F4F1EA]/70 to-[#F4F1EA] z-[4] pointer-events-none"
+      />
 
       {/* Theatrical Overhead Beam Light */}
       <div className="beam" />

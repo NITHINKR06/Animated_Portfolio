@@ -17,7 +17,7 @@ export function ExperienceScene() {
   return (
     <section
       id="experience"
-      className="relative min-h-screen w-full bg-[#F4F1EA] text-[#141414] py-24 px-6 md:px-16 border-t border-[rgba(20,20,20,0.08)]"
+      className="relative w-full bg-[#ECE8DF] text-[#141414] py-20 md:py-28 px-6 md:px-16"
     >
       {/* SECTION IDENTIFIER HEADER */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 max-w-6xl mx-auto">
@@ -51,7 +51,7 @@ export function ExperienceScene() {
                 }`}
               >
                 {/* Central Waypoint Node */}
-                <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-[#D93829] bg-[#F4F1EA] flex items-center justify-center z-10 shadow-sm">
+                <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-[#D93829] bg-[#ECE8DF] flex items-center justify-center z-10 shadow-sm">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#D93829]" />
                 </div>
 

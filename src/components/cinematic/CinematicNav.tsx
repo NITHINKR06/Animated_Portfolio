@@ -17,10 +17,11 @@ interface CinematicNavProps {
 
 const navScenes = [
   { id: 'home', num: '01', label: 'ARRIVAL', href: '#home' },
-  { id: 'skills', num: '02', label: 'SYSTEM', href: '#skills' },
-  { id: 'experience', num: '03', label: 'JOURNEY', href: '#experience' },
-  { id: 'projects', num: '04', label: 'PROJECTS', href: '#projects' },
-  { id: 'contact', num: '05', label: 'CONTACT', href: '#contact' },
+  { id: 'about', num: '02', label: 'IDENTITY', href: '#about' },
+  { id: 'skills', num: '03', label: 'SYSTEM', href: '#skills' },
+  { id: 'experience', num: '04', label: 'JOURNEY', href: '#experience' },
+  { id: 'projects', num: '05', label: 'PROJECTS', href: '#projects' },
+  { id: 'contact', num: '06', label: 'CONTACT', href: '#contact' },
 ];
 
 export function CinematicNav({ onResumeClick }: CinematicNavProps) {

@@ -6,6 +6,7 @@ import {
   Services,
   DigitalWorldCanvas,
   Hero,
+  IdentityScene,
   SystemScene,
   ExperienceScene,
   EducationScene,
@@ -79,11 +80,14 @@ function PortfolioHome() {
           <MobileNav onResumeClick={openResume} />
 
           {/* ── Main Cinematic Experiential Pipeline ──────────── */}
-          <main className="relative z-10 w-full overflow-hidden">
+          <main className="relative z-10 w-full overflow-x-clip">
             {/* SCENE 01: HERO THEATRICAL STAGE */}
             <Hero onResumeClick={openResume} onProjectClick={openProject} />
 
-            {/* SCENE 02: SYSTEM */}
+            {/* SCENE 02: IDENTITY */}
+            <IdentityScene />
+
+            {/* SCENE 03: SYSTEM */}
             <SystemScene />
 
             {/* SCENE 04: EXPERIENCE */}

@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Home,
+  User,
   Cpu,
   Briefcase,
   GraduationCap,
@@ -35,6 +36,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Services', href: '/services', icon: Sparkles, isRoute: true },
   { label: 'Home', href: '#home', icon: Home },
+  { label: 'About', href: '#about', icon: User },
   { label: 'Skills', href: '#skills', icon: Cpu },
   { label: 'Experience', href: '#experience', icon: Briefcase },
   { label: 'Education', href: '#education', icon: GraduationCap },
@@ -56,6 +58,7 @@ export function Sidebar({ onResumeClick }: SidebarProps) {
     const onScroll = () => {
       const sectionIds = [
         'home',
+        'about',
         'skills',
         'experience',
         'education',
@@ -128,7 +131,7 @@ export function Sidebar({ onResumeClick }: SidebarProps) {
       className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-40"
       aria-label="Section Navigation"
     >
-      <ul className="flex flex-col gap-2.5 p-2 rounded-2xl bg-[#151116]/90 backdrop-blur-xl border border-[rgba(214,185,154,0.12)] shadow-[0_18px_50px_rgba(0,0,0,0.5)]">
+      <ul className="flex flex-col gap-2.5 p-2 rounded-2xl bg-white/90 backdrop-blur-xl border border-[rgba(20,20,20,0.12)] shadow-[0_14px_38px_rgba(20,20,20,0.1)]">
         {navItems.map((item, index) => {
           const Icon = item.icon;
           const isServices = item.label === 'Services';
@@ -154,10 +157,10 @@ export function Sidebar({ onResumeClick }: SidebarProps) {
                 onMouseLeave={() => setHovered(null)}
                 className={`group relative flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-300 ${
                   isActive
-                    ? 'bg-[#5A1832] border-[#873653] shadow-[0_0_20px_rgba(135,54,83,0.45)] text-[#F0EAE3]'
+                    ? 'bg-[#D93829] border-[#D93829] shadow-[0_6px_18px_rgba(217,56,41,0.3)] text-white'
                     : isServices && isOnServicesPage
-                      ? 'bg-[#5A1832] border-[#873653] text-[#D6B99A]'
-                      : 'bg-[#151116]/60 border-[rgba(214,185,154,0.08)] text-[#969099] hover:text-[#F0EAE3] hover:border-[rgba(214,185,154,0.25)] hover:bg-[#5A1832]/25'
+                      ? 'bg-[#D93829] border-[#D93829] text-white'
+                      : 'bg-[#FAF8F3] border-[rgba(20,20,20,0.08)] text-[#5E5A54] hover:text-[#141414] hover:border-[#D93829]/40 hover:bg-[#F4F1EA]'
                 }`}
                 aria-label={item.label}
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.08, x: 2 }}
@@ -166,7 +169,7 @@ export function Sidebar({ onResumeClick }: SidebarProps) {
                 {isActive && (
                   <motion.div
                     layoutId="sidebarActivePill"
-                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#873653]/40 to-[#5A1832] -z-10"
+                    className="absolute inset-0 rounded-xl bg-[#D93829] -z-10"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -175,27 +178,27 @@ export function Sidebar({ onResumeClick }: SidebarProps) {
                   size={18}
                   className={`transition-colors ${
                     isActive
-                      ? 'text-[#F0EAE3]'
+                      ? 'text-white'
                       : isServices
-                        ? 'text-[#D6B99A] group-hover:text-[#F0EAE3]'
+                        ? 'text-[#D93829] group-hover:text-[#141414]'
                         : isResume
-                          ? 'text-[#D6B99A]/80 group-hover:text-[#D6B99A]'
-                          : 'group-hover:text-[#F0EAE3]'
+                          ? 'text-[#D93829]/90 group-hover:text-[#D93829]'
+                          : 'group-hover:text-[#141414]'
                   }`}
                 />
               </motion.button>
 
-              {/* Burgundy & Champagne Tooltip */}
+              {/* Editorial Tooltip */}
               {hovered === item.label && (
                 <motion.div
                   initial={{ opacity: 0, x: -6, scale: 0.9 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={{ opacity: 0, x: -6, scale: 0.9 }}
                   transition={{ duration: 0.15 }}
-                  className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3 py-1.5 rounded-lg bg-[#151116] border border-[rgba(214,185,154,0.2)] text-[#F0EAE3] font-mono text-xs whitespace-nowrap shadow-xl"
+                  className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3 py-1.5 rounded-lg bg-white border border-[rgba(20,20,20,0.14)] text-[#141414] font-mono text-xs whitespace-nowrap shadow-xl"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#873653]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D93829]" />
                     <span>{item.label}</span>
                   </div>
                 </motion.div>

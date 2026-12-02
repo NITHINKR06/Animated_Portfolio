@@ -146,14 +146,14 @@ export function CertificationScene() {
   return (
     <section
       id="certification"
-      className="relative min-h-screen w-full bg-[#08090B] text-[#F0EAE3] py-24 px-6 md:px-16 border-t border-[rgba(214,185,154,0.12)] flex flex-col justify-center"
+      className="relative min-h-screen w-full bg-[#F4F1EA] text-[#141414] py-24 px-6 md:px-16 border-t border-[rgba(20,20,20,0.08)] flex flex-col justify-center"
     >
       <div className="max-w-6xl mx-auto w-full">
         {/* CENTERED DISPLAY HEADING WITH SUPERSCRIPT COUNT */}
         <div className="text-center mb-14">
-          <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#F0EAE3] inline-flex items-start justify-center">
+          <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#141414] inline-flex items-start justify-center">
             <span>Certifications</span>
-            <sup className="ml-1.5 mt-1 text-base sm:text-xl font-bold text-[#D6B99A] tracking-normal">
+            <sup className="ml-1.5 mt-1 text-base sm:text-xl font-bold text-[#D93829] tracking-normal">
               ({filteredCerts.length})
             </sup>
           </h2>
@@ -178,8 +178,8 @@ export function CertificationScene() {
                   onClick={() => handleCategoryChange(tab.id)}
                   className={`pb-1 transition-colors border-b ${
                     isActive
-                      ? 'text-[#F0EAE3] font-semibold border-[#F0EAE3]'
-                      : 'text-[#969099] hover:text-[#F0EAE3] border-transparent'
+                      ? 'text-[#141414] font-semibold border-[#141414]'
+                      : 'text-[#5E5A54] hover:text-[#141414] border-transparent'
                   }`}
                 >
                   {tab.label}
@@ -195,8 +195,8 @@ export function CertificationScene() {
               onClick={() => setModeMenuOpen((prev) => !prev)}
               className={`pb-1 flex items-center gap-1.5 transition-colors border-b ${
                 modeFilter !== 'all'
-                  ? 'text-[#D6B99A] font-semibold border-[#D6B99A]'
-                  : 'text-[#F0EAE3] hover:text-[#D6B99A] border-transparent'
+                  ? 'text-[#D93829] font-semibold border-[#D93829]'
+                  : 'text-[#141414] hover:text-[#D93829] border-transparent'
               }`}
               aria-expanded={modeMenuOpen}
               aria-haspopup="listbox"
@@ -216,7 +216,7 @@ export function CertificationScene() {
                   exit={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.15 }}
                   role="listbox"
-                  className="absolute right-0 mt-2 w-36 bg-[#151116] border border-[rgba(214,185,154,0.18)] rounded-lg shadow-2xl py-1 z-30"
+                  className="absolute right-0 mt-2 w-36 bg-white border border-[rgba(20,20,20,0.14)] rounded-lg shadow-xl py-1 z-30"
                 >
                   {(
                     [
@@ -233,8 +233,8 @@ export function CertificationScene() {
                       onClick={() => handleModeChange(opt.id)}
                       className={`w-full text-left px-3.5 py-2 text-[11px] font-mono tracking-wider uppercase transition-colors ${
                         modeFilter === opt.id
-                          ? 'text-[#D6B99A] bg-[#5A1832]/40 font-semibold'
-                          : 'text-[#969099] hover:text-[#F0EAE3] hover:bg-white/[0.03]'
+                          ? 'text-[#D93829] bg-[#D93829]/10 font-semibold'
+                          : 'text-[#5E5A54] hover:text-[#141414] hover:bg-[#F4F1EA]'
                       }`}
                     >
                       {opt.label}
@@ -265,27 +265,27 @@ export function CertificationScene() {
                 onMouseEnter={() => setHoveredKey(cardKey)}
                 className={`text-left rounded-lg px-6 py-7 flex flex-col justify-between min-h-[124px] transition-all duration-200 ease-out cursor-pointer border ${
                   isHovered
-                    ? 'bg-[#1D1720] border-[#873653]/65 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+                    ? 'bg-white border-[rgba(20,20,20,0.14)] shadow-[0_10px_28px_rgba(20,20,20,0.08)]'
                     : isDimmed
                       ? 'bg-transparent border-transparent opacity-40'
-                      : 'bg-[#151116] border-[rgba(214,185,154,0.08)]'
+                      : 'bg-white border-[rgba(20,20,20,0.06)]'
                 }`}
               >
                 {/* Title + Corner Arrow */}
                 <div className="flex items-start justify-between gap-4 w-full">
-                  <h3 className="font-heading font-semibold text-base sm:text-lg text-[#F0EAE3] tracking-tight leading-snug line-clamp-2">
+                  <h3 className="font-heading font-semibold text-base sm:text-lg text-[#141414] tracking-tight leading-snug line-clamp-2">
                     {cert.title}
                   </h3>
                   <CornerDownRight
                     size={14}
                     className={`flex-shrink-0 mt-1 transition-colors duration-200 ${
-                      isHovered ? 'text-[#D6B99A]' : 'text-[#969099]'
+                      isHovered ? 'text-[#D93829]' : 'text-[#5E5A54]'
                     }`}
                   />
                 </div>
 
                 {/* Single Clean Metadata Line */}
-                <p className="font-mono text-xs text-[#969099] truncate w-full mt-3">
+                <p className="font-mono text-xs text-[#5E5A54] truncate w-full mt-3">
                   {cert.issuer} · {cert.date} · {mode === 'ONLINE' ? 'Online' : 'Offline'}
                 </p>
               </button>
@@ -304,14 +304,14 @@ export function CertificationScene() {
             }}
             className={`transition-colors ${
               safePage <= 1
-                ? 'text-[#969099]/35 cursor-default'
-                : 'text-[#F0EAE3] hover:text-[#D6B99A] cursor-pointer'
+                ? 'text-[#5E5A54]/40 cursor-default'
+                : 'text-[#141414] hover:text-[#D93829] cursor-pointer'
             }`}
           >
             PREV
           </button>
 
-          <span className="text-[#F0EAE3] font-semibold">
+          <span className="text-[#141414] font-semibold">
             {safePage} / {totalPages}
           </span>
 
@@ -324,8 +324,8 @@ export function CertificationScene() {
             }}
             className={`transition-colors ${
               safePage >= totalPages
-                ? 'text-[#969099]/35 cursor-default'
-                : 'text-[#F0EAE3] hover:text-[#D6B99A] cursor-pointer'
+                ? 'text-[#5E5A54]/40 cursor-default'
+                : 'text-[#141414] hover:text-[#D93829] cursor-pointer'
             }`}
           >
             NEXT
@@ -338,7 +338,7 @@ export function CertificationScene() {
         {selectedCert && (
           <div
             onClick={() => setSelectedCert(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -346,44 +346,44 @@ export function CertificationScene() {
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#151116] border border-[#873653]/60 shadow-[0_0_50px_rgba(0,0,0,0.8)] rounded-2xl p-6 sm:p-8"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#F4F1EA] text-[#141414] border border-[rgba(20,20,20,0.16)] shadow-2xl rounded-2xl p-6 sm:p-8"
             >
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
-                className="absolute top-5 right-5 text-[#969099] hover:text-[#F0EAE3] p-1.5 border border-[rgba(214,185,154,0.1)] hover:border-[#873653] rounded-lg transition-colors"
+                className="absolute top-5 right-5 text-[#5E5A54] hover:text-[#141414] p-1.5 bg-white border border-[rgba(20,20,20,0.12)] hover:border-[#D93829] rounded-lg transition-colors"
                 aria-label="Close credential details"
               >
                 <X size={18} />
               </button>
 
               {/* Modal Header */}
-              <div className="border-b border-[rgba(214,185,154,0.12)] pb-4 mb-6 pr-8">
+              <div className="border-b border-[rgba(20,20,20,0.1)] pb-4 mb-6 pr-8">
                 <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
-                  <span className="text-[#D6B99A] uppercase tracking-wider font-semibold">
+                  <span className="text-[#141414] uppercase tracking-wider font-semibold">
                     {getTypeLabel(selectedCert)}
                   </span>
-                  <span className="text-[#969099]">•</span>
-                  <span className="text-[#873653] font-semibold">
+                  <span className="text-[#5E5A54]">•</span>
+                  <span className="text-[#D93829] font-semibold">
                     {getMode(selectedCert)}
                   </span>
                 </div>
-                <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#F0EAE3] uppercase tracking-tight">
+                <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#141414] uppercase tracking-tight">
                   {selectedCert.title}
                 </h3>
-                <p className="font-mono text-xs sm:text-sm text-[#D6B99A] mt-1">
+                <p className="font-mono text-xs sm:text-sm text-[#5E5A54] mt-1">
                   Issued by {selectedCert.issuer}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4 mt-3 font-mono text-xs text-[#969099]">
+                <div className="flex flex-wrap items-center gap-4 mt-3 font-mono text-xs text-[#5E5A54]">
                   <div className="flex items-center gap-1.5">
-                    <Calendar size={13} className="text-[#873653]" />
+                    <Calendar size={13} className="text-[#D93829]" />
                     <span>{selectedCert.date}</span>
                   </div>
                   {selectedCert.location && (
                     <div className="flex items-center gap-1.5">
-                      <MapPin size={13} className="text-[#873653]" />
+                      <MapPin size={13} className="text-[#D93829]" />
                       <span>{selectedCert.location}</span>
                     </div>
                   )}
@@ -392,7 +392,7 @@ export function CertificationScene() {
 
               {/* Certificate Image Preview */}
               {selectedCert.image && (
-                <div className="mb-6 rounded-xl overflow-hidden border border-[rgba(214,185,154,0.15)] bg-black/60 flex items-center justify-center p-2">
+                <div className="mb-6 rounded-xl overflow-hidden border border-[rgba(20,20,20,0.1)] bg-white flex items-center justify-center p-2">
                   <img
                     src={selectedCert.image}
                     alt={selectedCert.title}
@@ -405,10 +405,10 @@ export function CertificationScene() {
               {/* Description */}
               {selectedCert.description &&
                 selectedCert.description.some((d: string) => d.trim().length > 0) && (
-                  <div className="space-y-2 mb-6 font-mono text-xs sm:text-sm text-[#969099] leading-relaxed">
+                  <div className="space-y-2 mb-6 font-mono text-xs sm:text-sm text-[#5E5A54] leading-relaxed">
                     {selectedCert.description.map((desc: string, i: number) =>
                       desc.trim() ? (
-                        <p key={i} className="border-l border-[rgba(214,185,154,0.15)] pl-3">
+                        <p key={i} className="border-l-2 border-[#D93829]/40 pl-3">
                           {desc}
                         </p>
                       ) : null,
@@ -420,8 +420,8 @@ export function CertificationScene() {
               {selectedCert.skills &&
                 selectedCert.skills.length > 0 &&
                 selectedCert.skills.some((s) => s.trim().length > 0) && (
-                  <div className="pt-4 border-t border-[rgba(214,185,154,0.12)]">
-                    <div className="font-mono text-xs text-[#D6B99A] uppercase tracking-wider mb-3">
+                  <div className="pt-4 border-t border-[rgba(20,20,20,0.1)]">
+                    <div className="font-mono text-xs text-[#141414] font-semibold uppercase tracking-wider mb-3">
                       Validated Competencies
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -430,7 +430,7 @@ export function CertificationScene() {
                         .map((skill: string, i: number) => (
                           <span
                             key={i}
-                            className="px-2.5 py-1 bg-white/[0.04] border border-[rgba(214,185,154,0.15)] rounded-lg font-mono text-xs text-[#F0EAE3]"
+                            className="px-2.5 py-1 bg-white border border-[rgba(20,20,20,0.1)] rounded-lg font-mono text-xs text-[#141414]"
                           >
                             {skill}
                           </span>
@@ -441,12 +441,12 @@ export function CertificationScene() {
 
               {/* Credential Link */}
               {(selectedCert.verificationUrl || selectedCert.link) && (
-                <div className="pt-4 mt-4 border-t border-[rgba(214,185,154,0.12)]">
+                <div className="pt-4 mt-4 border-t border-[rgba(20,20,20,0.1)]">
                   <a
                     href={selectedCert.verificationUrl || selectedCert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase text-[#D6B99A] hover:text-[#F0EAE3] transition-colors"
+                    className="inline-flex items-center gap-2 font-mono text-xs uppercase text-[#D93829] hover:text-[#141414] font-semibold transition-colors"
                   >
                     <span>Verify Credential</span>
                     <ExternalLink size={13} />

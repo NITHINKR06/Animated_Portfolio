@@ -965,14 +965,14 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
     };
   }, []);
 
-  // Handle smooth scroll to next section (Skills)
-  const scrollToSkills = (e: React.MouseEvent) => {
+  // Handle smooth scroll to Scene 02 (IdentityScene / About)
+  const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
-    const target = document.getElementById('skills');
+    const target = document.getElementById('about');
     if (target) {
       window.dispatchEvent(
         new CustomEvent('lenis-scroll-to', {
-          detail: { target: '#skills' },
+          detail: { target: '#about' },
         }),
       );
       target.scrollIntoView({ behavior: 'smooth' });
@@ -983,10 +983,10 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
     <section
       ref={heroRef}
       id="home"
-      className="theatrical-hero relative w-full h-[100svh] min-h-[620px] overflow-hidden bg-[#08090B] text-[#F0EAE3]"
+      className="theatrical-hero relative w-full h-[100svh] min-h-[620px] overflow-hidden bg-[#F4F1EA] text-[#141414]"
       style={{
         background:
-          'radial-gradient(120% 80% at 70% 110%, #1d1016 0, transparent 60%), radial-gradient(80% 60% at 20% 0, #14101a 0, transparent 70%), #08090B',
+          'radial-gradient(120% 80% at 70% 110%, #EAE4D7 0, transparent 60%), radial-gradient(80% 60% at 20% 0, #FAF8F3 0, transparent 70%), #F4F1EA',
       }}
     >
       <style>{`
@@ -1004,26 +1004,26 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         .theatrical-hero.show-text .brand-nav { opacity: 1; transform: none; }
         .theatrical-hero .brand {
           font: 900 26px/1 'Big Shoulders Display', Impact, sans-serif;
-          letter-spacing: 0.02em; color: #F0EAE3; text-decoration: none;
+          letter-spacing: 0.02em; color: #141414; text-decoration: none;
         }
-        .theatrical-hero .brand i { font-style: normal; color: #873653; }
+        .theatrical-hero .brand i { font-style: normal; color: #D93829; }
 
         .theatrical-hero .beam{position:absolute;top:-12%;right:4%;width:min(70vw,900px);height:125%;z-index:1;pointer-events:none;
-          clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(#ffe8cc30,#ffe8cc08 70%,transparent);filter:blur(10px);opacity:0;transition:opacity 1.5s}
+          clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(rgba(217,56,41,0.08),rgba(217,56,41,0.02) 70%,transparent);filter:blur(10px);opacity:0;transition:opacity 1.5s}
         .theatrical-hero.show-arch .beam{opacity:1}
 
         .theatrical-hero .ghost{position:absolute;top:2%;left:-6%;right:-10%;text-align:center;
           font:900 clamp(200px,34vw,520px)/0.8 'Big Shoulders Display', Impact, sans-serif;
-          color:transparent;-webkit-text-stroke:1px rgba(214,185,154,0.22);font-weight:900;user-select:none;pointer-events:none;opacity:0;transform:translateY(30px);transition:opacity 1.6s .3s,transform 1.6s .3s}
+          color:transparent;-webkit-text-stroke:1px rgba(20,20,20,0.09);font-weight:900;user-select:none;pointer-events:none;opacity:0;transform:translateY(30px);transition:opacity 1.6s .3s,transform 1.6s .3s}
         .theatrical-hero.show-arch .ghost{opacity:1;transform:none}
 
         .theatrical-hero .arch{position:absolute;left:12%;right:8%;bottom:0;height:74%;border-radius:999px 999px 0 0;
-          background:linear-gradient(165deg,#9b3d60,#5A1832 55%,#22070f);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.1),inset 0 -80px 120px rgba(0,0,0,0.6);
+          background:linear-gradient(165deg,#E64B3C,#D93829 55%,#9E2216);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22),inset 0 -80px 120px rgba(20,0,0,0.3);
           clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
-        .theatrical-hero .arch::after{content:"";position:absolute;inset:14px 14px 0;border-radius:inherit;border:1px solid rgba(240,234,227,0.15);border-bottom:0}
+        .theatrical-hero .arch::after{content:"";position:absolute;inset:14px 14px 0;border-radius:inherit;border:1px solid rgba(255,255,255,0.25);border-bottom:0}
         .theatrical-hero.show-arch .arch{clip-path:inset(0)}
 
-        .theatrical-hero .dots{position:absolute;left:0;width:46%;bottom:6%;height:52%;background:radial-gradient(rgba(240,234,227,0.3) 1.1px,transparent 1.7px) 0 0/10px 10px;
+        .theatrical-hero .dots{position:absolute;left:0;width:46%;bottom:6%;height:52%;background:radial-gradient(rgba(20,20,20,0.16) 1.1px,transparent 1.7px) 0 0/10px 10px;
           mask-image:linear-gradient(90deg,#000,transparent);-webkit-mask-image:linear-gradient(90deg,#000,transparent);opacity:0;transition:opacity 1.4s .6s}
         .theatrical-hero.show-arch .dots{opacity:1}
 
@@ -1096,14 +1096,14 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         .theatrical-hero.show-text h1 .ch,
         .theatrical-hero.show-text h1.headline .ch { transform: none; }
         .theatrical-hero h1 .ch:hover,
-        .theatrical-hero h1.headline .ch:hover { color: #D6B99A; }
+        .theatrical-hero h1.headline .ch:hover { color: #D93829; }
         .theatrical-hero h1 .kr .ch,
         .theatrical-hero h1.headline .kr .ch {
-          color: transparent; -webkit-text-stroke: 2px #F0EAE3;
+          color: transparent; -webkit-text-stroke: 2px #141414;
         }
         .theatrical-hero h1 .kr .ch:hover,
         .theatrical-hero h1.headline .kr .ch:hover {
-          color: #873653; -webkit-text-stroke-color: #873653;
+          color: #D93829; -webkit-text-stroke-color: #D93829;
         }
 
         .theatrical-hero .role-desc {
@@ -1113,14 +1113,14 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
           max-width: 30ch;
           text-wrap: balance;
           line-height: 1.55;
-          color: #F0EAE3;
+          color: #141414;
         }
         .theatrical-hero .role-desc em {
           font-family: 'Instrument Serif', Georgia, serif;
           font-style: italic;
           font-size: 1.35em;
           line-height: 1;
-          color: #D6B99A;
+          color: #D93829;
         }
 
         .theatrical-hero dl.spec-grid {
@@ -1134,7 +1134,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         .theatrical-hero dl.spec-grid dt {
           font-family: 'Manrope', system-ui, sans-serif;
           font-size: 13px;
-          color: #a49ea6;
+          color: #5E5A54;
           margin: 0;
         }
         .theatrical-hero dl.spec-grid dd {
@@ -1142,7 +1142,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
           margin: 2px 0 0;
           font-weight: 600;
           font-size: 15px;
-          color: #F0EAE3;
+          color: #141414;
           white-space: nowrap;
         }
 
@@ -1155,24 +1155,25 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         .theatrical-hero .stage-btn {
           display: inline-flex; align-items: center; gap: 10px;
           min-height: 48px; padding: 0 24px; border-radius: 999px;
-          border: 1px solid rgba(214, 185, 154, 0.25);
-          background: #151116; color: #F0EAE3;
+          border: 1px solid rgba(20, 20, 20, 0.16);
+          background: #FFFFFF; color: #141414;
           text-decoration: none; font-weight: 600; font-size: 15px;
           font-family: 'Manrope', system-ui, sans-serif;
           transition: background 0.25s, border-color 0.25s, transform 0.25s;
           cursor: pointer;
         }
         .theatrical-hero .stage-btn:hover {
-          border-color: #D6B99A;
+          border-color: #141414;
           transform: translateY(-2px);
         }
         .theatrical-hero .stage-btn.primary {
-          background: #5A1832;
-          border-color: #873653;
+          background: #D93829;
+          border-color: #D93829;
+          color: #FFFFFF;
         }
         .theatrical-hero .stage-btn.primary:hover {
-          background: #873653;
-          box-shadow: 0 10px 40px rgba(135, 54, 83, 0.45);
+          background: #B52B1E;
+          box-shadow: 0 10px 30px rgba(217, 56, 41, 0.3);
         }
 
         .theatrical-hero .valance{position:absolute;top:0;left:0;right:0;height:14vh;z-index:7;pointer-events:none;
@@ -1200,12 +1201,12 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
       `}</style>
 
       {/* Stage Floor */}
-      <div className="absolute left-0 right-0 bottom-0 h-[24%] bg-gradient-to-t from-[#1b1015] via-[#130c10] to-transparent z-[1] pointer-events-none">
+      <div className="absolute left-0 right-0 bottom-0 h-[24%] bg-gradient-to-t from-[#E5DFD2] via-[#ECE7DC] to-transparent z-[1] pointer-events-none">
         <div
-          className="absolute inset-0 opacity-15"
+          className="absolute inset-0 opacity-20"
           style={{
             background:
-              'repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 7vw)',
+              'repeating-linear-gradient(90deg, rgba(20,20,20,0.06) 0 1px, transparent 1px 7vw)',
             transform: 'perspective(300px) rotateX(55deg)',
             transformOrigin: 'bottom',
           }}
@@ -1223,7 +1224,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
 
       {/* Film Grain */}
       <div
-        className="fixed inset-[-50%] z-[30] pointer-events-none opacity-[0.06]"
+        className="fixed inset-[-50%] z-[30] pointer-events-none opacity-[0.03]"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
         }}
@@ -1306,8 +1307,8 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
             style={{ '--d': '.85s' } as React.CSSProperties}
           >
             <a
-              href="#skills"
-              onClick={scrollToSkills}
+              href="#about"
+              onClick={scrollToAbout}
               className="stage-btn primary"
             >
               See the work <span aria-hidden="true">↓</span>
@@ -1407,7 +1408,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         <button
           type="button"
           onClick={finalState}
-          className="ctrl absolute right-5 bottom-5 z-[25] inline-flex items-center min-h-[42px] px-5 rounded-full border border-[#D6B99A]/30 bg-[#08090B]/85 text-[#F0EAE3] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D6B99A] hover:-translate-y-0.5"
+          className="ctrl absolute right-5 bottom-5 z-[25] inline-flex items-center min-h-[42px] px-5 rounded-full border border-[#141414]/20 bg-[#FFFFFF]/90 text-[#141414] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D93829] hover:-translate-y-0.5"
         >
           Skip intro
         </button>
@@ -1415,7 +1416,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         <button
           type="button"
           onClick={replayIntro}
-          className="ctrl absolute right-5 bottom-5 z-[25] inline-flex items-center min-h-[42px] px-5 rounded-full border border-[#D6B99A]/30 bg-[#08090B]/85 text-[#F0EAE3] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D6B99A] hover:-translate-y-0.5"
+          className="ctrl absolute right-5 bottom-5 z-[25] inline-flex items-center min-h-[42px] px-5 rounded-full border border-[#141414]/20 bg-[#FFFFFF]/90 text-[#141414] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D93829] hover:-translate-y-0.5"
         >
           ↺ Replay intro
         </button>

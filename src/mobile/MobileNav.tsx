@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Home,
+  User,
   Cpu,
   Briefcase,
   GraduationCap,
@@ -21,6 +22,7 @@ interface MobileNavProps {
 
 const navItems = [
   { label: 'Home', href: '#home', icon: Home },
+  { label: 'About', href: '#about', icon: User },
   { label: 'Skills', href: '#skills', icon: Cpu },
   { label: 'Experience', href: '#experience', icon: Briefcase },
   { label: 'Education', href: '#education', icon: GraduationCap },
@@ -59,6 +61,7 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
       // Active section calculation
       const sectionIds = [
         'home',
+        'about',
         'skills',
         'experience',
         'education',
@@ -140,7 +143,7 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
                 ? { width: '316px', height: 'auto', borderRadius: '22px' }
                 : { width: '54px', height: '54px', borderRadius: '27px' }
             }
-            className="bg-[#151116]/95 backdrop-blur-2xl border border-[rgba(214,185,154,0.22)] overflow-hidden shadow-[0_12px_45px_rgba(0,0,0,0.7)] transition-all duration-300 ease-out"
+            className="bg-white/95 backdrop-blur-2xl border border-[rgba(20,20,20,0.14)] overflow-hidden shadow-[0_12px_36px_rgba(20,20,20,0.14)] transition-all duration-300 ease-out"
           >
             {isOpen ? (
               <div className="p-4 flex flex-col gap-3">
@@ -156,8 +159,8 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
                         onClick={(e) => handleClick(e, item.href)}
                         className={`flex flex-col items-center gap-1.5 p-2.5 rounded-xl border transition-all active:scale-95 text-center select-none ${
                           isActive
-                            ? 'bg-[#5A1832] border-[#873653] text-[#F0EAE3] shadow-[0_0_12px_rgba(135,54,83,0.5)]'
-                            : 'bg-[#151116]/80 border-[rgba(214,185,154,0.1)] text-[#969099] hover:text-[#F0EAE3]'
+                            ? 'bg-[#D93829] border-[#D93829] text-white shadow-sm'
+                            : 'bg-[#F4F1EA] border-[rgba(20,20,20,0.08)] text-[#5E5A54] hover:text-[#141414]'
                         }`}
                       >
                         <Icon size={18} />
@@ -170,16 +173,16 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
                 </div>
 
                 {/* Quick Actions Row */}
-                <div className="flex items-center gap-2 pt-2 border-t border-[rgba(214,185,154,0.12)]">
+                <div className="flex items-center gap-2 pt-2 border-t border-[rgba(20,20,20,0.08)]">
                   <button
                     type="button"
                     onClick={() => {
                       setIsOpen(false);
                       navigate(isOnServicesPage ? '/' : '/services');
                     }}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[rgba(214,185,154,0.18)] bg-[#1a151b] font-mono text-xs text-[#D6B99A] active:scale-95 transition-all"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[rgba(20,20,20,0.14)] bg-[#F4F1EA] font-mono text-xs text-[#141414] active:scale-95 transition-all"
                   >
-                    <Sparkles size={13} />
+                    <Sparkles size={13} className="text-[#D93829]" />
                     <span>{isOnServicesPage ? 'PORTFOLIO' : 'SERVICES'}</span>
                   </button>
 
@@ -190,7 +193,7 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
                         setIsOpen(false);
                         onResumeClick();
                       }}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[#873653] bg-[#5A1832] font-mono text-xs text-[#F0EAE3] active:scale-95 transition-all"
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[#D93829] bg-[#D93829] font-mono text-xs text-white active:scale-95 transition-all"
                     >
                       <FileText size={13} />
                       <span>RESUME</span>
@@ -200,7 +203,7 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="p-2 rounded-lg border border-[rgba(214,185,154,0.12)] text-[#969099] hover:text-[#F0EAE3] active:scale-95 transition-all"
+                    className="p-2 rounded-lg border border-[rgba(20,20,20,0.12)] text-[#5E5A54] hover:text-[#141414] active:scale-95 transition-all"
                     aria-label="Close menu"
                   >
                     <X size={16} />
@@ -211,7 +214,7 @@ export function MobileNav({ onResumeClick }: MobileNavProps) {
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="w-full h-full flex items-center justify-center text-[#F0EAE3] hover:text-[#D6B99A] active:scale-90 transition-all"
+                className="w-full h-full flex items-center justify-center text-[#141414] hover:text-[#D93829] active:scale-90 transition-all"
                 aria-label="Open Navigation Menu"
               >
                 <Menu size={22} />

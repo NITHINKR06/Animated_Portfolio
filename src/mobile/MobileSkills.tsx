@@ -26,20 +26,20 @@ export function MobileSkills() {
   return (
     <section
       id="skills"
-      className="relative w-full bg-[#08090B] text-[#F0EAE3] py-16 px-4 border-t border-[rgba(214,185,154,0.12)]"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] py-16 px-4 border-t border-[rgba(20,20,20,0.08)]"
     >
       {/* Section Header */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <span className="w-2 h-2 rounded-full bg-[#873653] animate-pulse" />
-          <span className="font-mono text-xs uppercase tracking-widest text-[#D6B99A]/80">
+          <span className="w-2 h-2 rounded-full bg-[#D93829] animate-pulse" />
+          <span className="font-mono text-xs uppercase tracking-widest text-[#5E5A54]">
             SYSTEM 03 · CAPABILITIES
           </span>
         </div>
-        <h2 className="font-heading font-black text-3xl tracking-tight uppercase text-[#F0EAE3]">
-          TECHNICAL <span className="text-[#873653]">SKILLS</span>.
+        <h2 className="font-heading font-black text-3xl tracking-tight uppercase text-[#141414]">
+          TECHNICAL <span className="text-[#D93829]">SKILLS</span>.
         </h2>
-        <p className="font-mono text-xs text-[#969099] mt-2 leading-relaxed">
+        <p className="font-mono text-xs text-[#5E5A54] mt-2 leading-relaxed">
           Full-stack architectures, cybersecurity tooling, and cloud infrastructure engineered for production.
         </p>
       </div>
@@ -56,11 +56,11 @@ export function MobileSkills() {
               onClick={() => setActiveCategory(cat)}
               className={`mobile-touch-target px-3.5 py-2 rounded-xl text-xs font-mono whitespace-nowrap transition-all duration-200 border flex items-center gap-1.5 ${
                 isActive
-                  ? 'bg-[#873653] text-[#F0EAE3] border-[#873653] shadow-[0_0_12px_rgba(135,54,83,0.5)]'
-                  : 'bg-[#121318]/80 text-[#969099] border-[rgba(214,185,154,0.12)] active:bg-[#1a1c24]'
+                  ? 'bg-[#D93829] text-white border-[#D93829] shadow-sm'
+                  : 'bg-white text-[#5E5A54] border-[rgba(20,20,20,0.12)] active:bg-[#ECE8DF]'
               }`}
             >
-              {cat !== 'All' && <Icon size={13} className={isActive ? 'text-[#D6B99A]' : 'text-[#969099]'} />}
+              {cat !== 'All' && <Icon size={13} className={isActive ? 'text-white' : 'text-[#D93829]'} />}
               <span>{cat}</span>
             </button>
           );
@@ -84,14 +84,14 @@ export function MobileSkills() {
               return (
                 <div
                   key={group.category}
-                  className="mobile-card p-4 bg-[#0d0e12]/90 border border-[rgba(214,185,154,0.1)] rounded-2xl"
+                  className="mobile-card p-4 bg-white border border-[rgba(20,20,20,0.1)] rounded-2xl"
                 >
-                  <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[rgba(214,185,154,0.08)]">
-                    <GroupIcon size={14} className="text-[#873653]" />
-                    <h3 className="font-mono text-xs font-semibold tracking-wider uppercase text-[#D6B99A]">
+                  <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[rgba(20,20,20,0.08)]">
+                    <GroupIcon size={14} className="text-[#D93829]" />
+                    <h3 className="font-mono text-xs font-semibold tracking-wider uppercase text-[#141414]">
                       {group.category}
                     </h3>
-                    <span className="ml-auto font-mono text-[10px] text-[#969099]/70">
+                    <span className="ml-auto font-mono text-[10px] text-[#5E5A54]">
                       {group.items.length} tools
                     </span>
                   </div>
@@ -104,7 +104,7 @@ export function MobileSkills() {
                         href={skill.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mobile-skill-chip flex items-center justify-between p-2.5 rounded-xl bg-[#13141a] border border-[rgba(214,185,154,0.08)] active:border-[#873653] transition-all group"
+                        className="mobile-skill-chip flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F3] border border-[rgba(20,20,20,0.08)] active:border-[#D93829] transition-all group"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <img
@@ -117,13 +117,13 @@ export function MobileSkills() {
                               (e.target as HTMLElement).style.display = 'none';
                             }}
                           />
-                          <span className="font-mono text-xs text-[#F0EAE3] truncate">
+                          <span className="font-mono text-xs text-[#141414] truncate">
                             {skill.name}
                           </span>
                         </div>
                         <ExternalLink
                           size={11}
-                          className="text-[#969099] opacity-40 group-active:opacity-100 flex-shrink-0 ml-1"
+                          className="text-[#5E5A54] opacity-50 group-active:opacity-100 flex-shrink-0 ml-1"
                         />
                       </a>
                     ))}

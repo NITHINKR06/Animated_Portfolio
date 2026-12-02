@@ -108,8 +108,8 @@ export function DigitalWorldCanvas() {
 
     // --- Scene Setup ---
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x08090b);
-    const initialFog = new THREE.FogExp2(0x08090b, 0.022);
+    scene.background = new THREE.Color(0xf4f1ea);
+    const initialFog = new THREE.FogExp2(0xf4f1ea, 0.022);
     scene.fog = initialFog;
 
     // --- Camera Rig ---
@@ -509,19 +509,19 @@ export function DigitalWorldCanvas() {
   if (!hasWebGL) {
     return (
       <div
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-obsidian"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#F4F1EA]"
         style={{
           backgroundImage: `
-            radial-gradient(circle at 50% 30%, rgba(135, 54, 83, 0.16) 0%, transparent 60%),
-            linear-gradient(to bottom, #08090B 0%, #0D0B0E 100%)
+            radial-gradient(circle at 50% 30%, rgba(217, 56, 41, 0.06) 0%, transparent 60%),
+            linear-gradient(to bottom, #F4F1EA 0%, #ECE8DF 100%)
           `,
         }}
       >
         <div
-          className="absolute inset-0 opacity-15"
+          className="absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              'linear-gradient(rgba(214, 185, 154, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(214, 185, 154, 0.08) 1px, transparent 1px)',
+              'linear-gradient(rgba(20, 20, 20, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 20, 20, 0.05) 1px, transparent 1px)',
             backgroundSize: '40px 40px',
           }}
         />
@@ -532,7 +532,7 @@ export function DigitalWorldCanvas() {
   return (
     <div
       ref={mountRef}
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-obsidian"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#F4F1EA]"
       aria-hidden="true"
     />
   );

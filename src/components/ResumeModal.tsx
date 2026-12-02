@@ -63,19 +63,19 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="relative z-10 w-[95vw] md:w-[82vw] lg:w-[75vw] max-w-[1300px] h-[92vh] bg-[#0c0d10] text-[#f2efe9] border border-white/10 rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"
+          className="relative z-10 w-[95vw] md:w-[82vw] lg:w-[75vw] max-w-[1300px] h-[92vh] bg-[#F4F1EA] text-[#141414] border border-[rgba(20,20,20,0.16)] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
         >
           {/* Header Bar */}
-          <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-[#121318]">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-[rgba(20,20,20,0.1)] bg-white">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#d6b99a] shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#F4F1EA] border border-[rgba(20,20,20,0.12)] flex items-center justify-center text-[#D93829] shrink-0">
                 <FileText size={16} />
               </div>
               <div className="min-w-0">
-                <h3 className="font-heading font-bold text-sm sm:text-base text-[#f2efe9] truncate tracking-tight">
+                <h3 className="font-heading font-bold text-sm sm:text-base text-[#141414] truncate tracking-tight">
                   Nithin K R — Resume
                 </h3>
-                <p className="font-mono text-[11px] text-[#969099] truncate">
+                <p className="font-mono text-[11px] text-[#5E5A54] truncate">
                   Full Stack Developer & Security Researcher
                 </p>
               </div>
@@ -86,7 +86,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#873653] hover:bg-[#a04264] text-white font-mono text-xs font-medium tracking-wide transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D93829] hover:bg-[#B52B1E] text-white font-mono text-xs font-medium tracking-wide transition-colors"
                 title="Download PDF"
               >
                 <Download size={13} />
@@ -97,19 +97,19 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-[#f2efe9] font-mono text-xs font-medium tracking-wide transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[rgba(20,20,20,0.14)] bg-[#F4F1EA] hover:border-[#D93829] text-[#141414] font-mono text-xs font-medium tracking-wide transition-colors"
                 title="Open full PDF in new tab"
               >
                 <ExternalLink size={13} />
                 <span className="hidden sm:inline">Open Full PDF</span>
               </a>
 
-              <div className="w-[1px] h-5 bg-white/10 mx-1 hidden sm:block" />
+              <div className="w-[1px] h-5 bg-[rgba(20,20,20,0.12)] mx-1 hidden sm:block" />
 
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-[#969099] hover:text-white flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-lg border border-[rgba(20,20,20,0.14)] bg-[#F4F1EA] hover:border-[#D93829] text-[#5E5A54] hover:text-[#141414] flex items-center justify-center transition-colors"
                 aria-label="Close resume modal"
               >
                 <X size={16} />
@@ -118,7 +118,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
 
           {/* PDF Viewer Body */}
-          <div className="flex-1 w-full bg-[#181a20] relative overflow-hidden">
+          <div className="flex-1 w-full bg-[#ECE8DF] relative overflow-hidden">
             <iframe
               src={`${resumeUrl}#view=FitH`}
               title="Nithin K R Resume PDF Preview"
@@ -127,21 +127,21 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
 
           {/* Minimal Clean Footer Bar */}
-          <div className="flex items-center justify-between px-5 py-2.5 border-t border-white/10 bg-[#121318] font-mono text-[11px] text-[#969099]">
+          <div className="flex items-center justify-between px-5 py-2.5 border-t border-[rgba(20,20,20,0.1)] bg-white font-mono text-[11px] text-[#5E5A54]">
             <span className="truncate">NithinKR.pdf</span>
             <div className="flex items-center gap-4 shrink-0">
               <a
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#f2efe9] underline underline-offset-4 decoration-white/20 transition-colors"
+                className="hover:text-[#141414] underline underline-offset-4 decoration-[#141414]/25 transition-colors"
               >
                 Direct link
               </a>
               <button
                 type="button"
                 onClick={onClose}
-                className="hover:text-[#f2efe9] transition-colors"
+                className="hover:text-[#141414] transition-colors"
               >
                 Close (Esc)
               </button>

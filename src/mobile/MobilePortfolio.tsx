@@ -7,6 +7,7 @@ import {
   ContactScene,
 } from '../components';
 import { MobileNav } from './MobileNav';
+import { MobileAbout } from './MobileAbout';
 import { MobileSkills } from './MobileSkills';
 import { MobileProjects } from './MobileProjects';
 import { MobileCertifications } from './MobileCertifications';
@@ -56,7 +57,10 @@ export function MobilePortfolio({ onResumeClick, onProjectClick }: MobilePortfol
         {/* Scene 01: Hero Stage */}
         <Hero onResumeClick={onResumeClick} onProjectClick={onProjectClick} />
 
-        {/* Scene 02: Minimalist 2D Technical Skills */}
+        {/* Scene 02: Minimal Editorial About */}
+        <MobileAbout />
+
+        {/* Scene 03: Minimalist 2D Technical Skills */}
         <MobileSkills />
 
         {/* Scene 04: Professional Experience Timeline */}

@@ -428,7 +428,7 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
     <section
       id="projects"
       ref={containerRef}
-      className="relative w-full bg-[#0b1030] text-[#f3e9d2] overflow-hidden"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] overflow-hidden border-t border-[rgba(20,20,20,0.08)]"
     >
       <h2 className="sr-only">The Project Express — Cinematic 3D Train Portfolio</h2>
 
@@ -439,7 +439,7 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="relative min-h-screen w-full flex flex-col justify-center py-6 px-4 sm:px-8 lg:px-12 bg-[#08090B]"
+            className="relative min-h-screen w-full flex flex-col justify-center py-6 px-4 sm:px-8 lg:px-12 bg-[#F4F1EA]"
           >
             <TerminalArchivePanel
               projects={allProjects}
@@ -463,10 +463,10 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.8 }}
-                  className="absolute inset-0 z-30 flex items-center justify-center bg-[#0b1030]"
+                  className="absolute inset-0 z-30 flex items-center justify-center bg-[#F4F1EA]"
                   style={{ fontFamily: 'Fraunces, Georgia, serif' }}
                 >
-                  <span className="text-lg text-[#c9bda3] font-semibold animate-pulse">
+                  <span className="text-lg text-[#5E5A54] font-semibold animate-pulse">
                     The train is on its way…
                   </span>
                 </motion.div>

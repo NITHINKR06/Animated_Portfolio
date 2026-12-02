@@ -1,143 +1,153 @@
-import React, { useState } from 'react';
-import { Shield, Server, Terminal } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 
-const intelPrompts = [
-  {
-    label: 'Architecture',
-    answer:
-      'Engineered with mechanical sympathy: high-throughput REST APIs, asynchronous Redis caching, and reactive microservices built for deterministic latency.',
-  },
-  {
-    label: 'Cybersecurity',
-    answer:
-      'Offensive and defensive analysis: AST vulnerability scanning, exploit proof-of-concepts, network flow telemetry, and kernel-level iptables security.',
-  },
-  {
-    label: 'Philosophy',
-    answer:
-      'I build systems from the ground up, and then rigorously analyze and break them to uncover hidden fault lines before production.',
-  },
+interface DisciplineItem {
+  key: string;
+  lines: string[];
+  dotOnLineIndex?: number;
+}
+
+const DISCIPLINES: DisciplineItem[] = [
+  { key: 'engineering', lines: ['ENGINEERING'], dotOnLineIndex: 0 },
+  { key: 'cybersecurity', lines: ['CYBERSECURITY'] },
+  { key: 'architecture', lines: ['SYSTEM', 'ARCHITECTURE'] },
+  { key: 'fullstack', lines: ['FULL-STACK WEB'] },
+  { key: 'cloud', lines: ['CLOUD & DEVOPS'] },
+  { key: 'anomaly', lines: ['ANOMALY', 'DETECTION'] },
 ];
 
+const FOCUS_BOTTOM = 0.6;
+const FADE_END = 0.92;
+
 export function MobileAbout() {
-  const [activeIntel, setActiveIntel] = useState<number>(0);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      itemRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.opacity = '1';
+        el.style.filter = 'blur(0px)';
+      });
+      return;
+    }
+
+    let rafId = 0;
+
+    const updateFocus = () => {
+      rafId = 0;
+      const vh = window.innerHeight || 700;
+
+      for (let i = 0; i < itemRefs.current.length; i++) {
+        const el = itemRefs.current[i];
+        if (!el) continue;
+
+        const rect = el.getBoundingClientRect();
+        const centerNorm = (rect.top + rect.height * 0.5) / vh;
+
+        if (centerNorm <= FOCUS_BOTTOM) {
+          el.style.opacity = '1';
+          el.style.filter = 'blur(0px)';
+        } else {
+          const raw = (centerNorm - FOCUS_BOTTOM) / (FADE_END - FOCUS_BOTTOM);
+          const t = Math.min(1, Math.max(0, raw));
+          const eased = t * t * (3 - 2 * t);
+          el.style.opacity = (1 - eased * 0.88).toFixed(3);
+          el.style.filter = `blur(${(eased * 4).toFixed(2)}px)`;
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFocus);
+      }
+    };
+
+    updateFocus();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <section
       id="about"
-      className="relative w-full bg-[#08090B] text-[#F0EAE3] py-16 px-4 border-t border-[rgba(214,185,154,0.12)]"
+      className="relative w-full bg-[#F4F1EA] text-[#141414] py-20 px-6 border-t border-[rgba(20,20,20,0.08)]"
     >
-      {/* Eyebrow & Headline */}
-      <div className="mb-8">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-2 h-2 rounded-full bg-[#873653] animate-pulse" />
-          <span className="font-mono text-xs uppercase tracking-widest text-[#D6B99A]/80">
-            SYSTEM 02 · PROFILE & CRAFT
-          </span>
-        </div>
-        <h2 className="font-heading font-black text-3xl tracking-tight uppercase text-[#F0EAE3]">
-          DUAL <span className="text-[#873653]">SPECIALIZATION</span>.
-        </h2>
-        <p className="font-mono text-xs text-[#969099] mt-2 leading-relaxed">
-          Bridging high-concurrency systems engineering with hardened security research.
-        </p>
-      </div>
+      <div className="max-w-xl mx-auto flex flex-col gap-12">
+        <div>
+          <h2
+            className="font-black text-[38px] sm:text-[46px] leading-[0.94] tracking-[-0.02em] uppercase text-[#D93829]"
+            style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif" }}
+          >
+            I&apos;M YOUR ENGINEER TO GET SH*T DONE
+          </h2>
 
-      {/* 2 Core Specialization Cards (Concise & Impactful) */}
-      <div className="space-y-4 mb-8">
-        {/* Card 1: Systems Engineering */}
-        <div className="mobile-card p-5 bg-[#0d0e12]/95 border border-[rgba(214,185,154,0.14)] rounded-2xl">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-[#873653]/20 border border-[#873653]/40 flex items-center justify-center text-[#D6B99A]">
-              <Server size={16} />
-            </div>
-            <div>
-              <h3 className="font-heading font-bold text-sm text-[#F0EAE3] uppercase tracking-wide">
-                High-Concurrency Engineering
-              </h3>
-              <span className="font-mono text-[10px] text-[#D6B99A]">SCALE & MECHANICAL SYMPATHY</span>
-            </div>
-          </div>
-          <p className="font-mono text-xs text-[#969099] leading-relaxed mb-3.5">
-            Designing distributed backends, async Redis pipelines, and reactive SPAs that maintain deterministic sub-50ms execution.
+          <p className="mt-4 text-[15px] sm:text-base leading-[1.45] text-[#141414] font-body font-normal">
+            i&apos;ve built full-stack web apps from scratch and torn systems apart to fix security
+            flaws. i&apos;ve engineered real-time platforms, ML anomaly detectors, and hardened cloud
+            networks. name it, i&apos;ve shipped it. if not, i&apos;ll figure it out. whenever,
+            wherever, i don&apos;t ship mediocre.
           </p>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
-            <span className="px-2 py-0.5 rounded bg-[#1a1b22] text-[#D6B99A] border border-[rgba(214,185,154,0.1)]">
-              10K+ Concurrent Users
-            </span>
-            <span className="px-2 py-0.5 rounded bg-[#1a1b22] text-[#F0EAE3]/80 border border-[rgba(214,185,154,0.1)]">
-              Redis Caching
-            </span>
-            <span className="px-2 py-0.5 rounded bg-[#1a1b22] text-[#F0EAE3]/80 border border-[rgba(214,185,154,0.1)]">
-              Spring Boot / FastAPI
-            </span>
-          </div>
+
+          <a
+            href="#contact"
+            onClick={scrollToContact}
+            className="inline-block mt-6 font-mono text-xs sm:text-[13px] tracking-[0.14em] uppercase text-[#D93829]"
+          >
+            [ PUT ME TO WORK ]
+          </a>
         </div>
 
-        {/* Card 2: Security Research */}
-        <div className="mobile-card p-5 bg-[#0d0e12]/95 border border-[rgba(214,185,154,0.14)] rounded-2xl">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-[#5A1832]/30 border border-[#873653]/50 flex items-center justify-center text-[#D6B99A]">
-              <Shield size={16} />
-            </div>
-            <div>
-              <h3 className="font-heading font-bold text-sm text-[#F0EAE3] uppercase tracking-wide">
-                Hardened Security Research
-              </h3>
-              <span className="font-mono text-[10px] text-[#873653] font-semibold">
-                OFFENSIVE & DEFENSIVE
-              </span>
-            </div>
-          </div>
-          <p className="font-mono text-xs text-[#969099] leading-relaxed mb-3.5">
-            Static AST code analysis across 12+ vulnerability patterns, automated PoC exploit generation, and intrusion defense architectures.
-          </p>
-          <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
-            <span className="px-2 py-0.5 rounded bg-[#1a1b22] text-[#D6B99A] border border-[rgba(214,185,154,0.1)]">
-              AST Vulnerability Scanners
-            </span>
-            <span className="px-2 py-0.5 rounded bg-[#1a1b22] text-[#F0EAE3]/80 border border-[rgba(214,185,154,0.1)]">
-              Kernel Firewalling
-            </span>
-            <span className="px-2 py-0.5 rounded bg-[#1a1b22] text-[#F0EAE3]/80 border border-[rgba(214,185,154,0.1)]">
-              Penetration Testing
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Interactive Quick-Intel Console */}
-      <div className="mobile-card p-4 bg-[#0a0b0e] border border-[rgba(214,185,154,0.12)] rounded-2xl">
-        <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[rgba(214,185,154,0.08)]">
-          <Terminal size={14} className="text-emerald-400" />
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#D6B99A]">
-            Quick Intel Briefing
-          </span>
-        </div>
-
-        {/* Prompt Selectors */}
-        <div className="flex gap-2 mb-3">
-          {intelPrompts.map((item, idx) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => setActiveIntel(idx)}
-              className={`mobile-touch-target px-3 py-1.5 rounded-lg font-mono text-xs border transition-all ${
-                activeIntel === idx
-                  ? 'bg-[#873653] text-[#F0EAE3] border-[#873653] font-semibold shadow-[0_0_10px_rgba(135,54,83,0.4)]'
-                  : 'bg-[#14151b] text-[#969099] border-[rgba(214,185,154,0.1)]'
-              }`}
+        <div
+          className="flex flex-col items-start gap-1 select-none"
+          style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif" }}
+        >
+          {DISCIPLINES.map((item, idx) => (
+            <div
+              key={item.key}
+              ref={(el) => {
+                itemRefs.current[idx] = el;
+              }}
+              className="flex flex-col items-start font-black text-[64px] sm:text-[82px] leading-[0.83] tracking-[-0.015em] uppercase text-[#141414] will-change-[opacity,filter]"
             >
-              {item.label}
-            </button>
+              {item.lines.map((line, lineIdx) => (
+                <span key={line} className="block">
+                  {item.dotOnLineIndex === lineIdx ? (
+                    <span>
+                      ENGINEER
+                      <span className="relative inline-block">
+                        I
+                        <span
+                          aria-hidden="true"
+                          className="absolute -top-[0.06em] left-1/2 -translate-x-1/2 w-[0.095em] h-[0.095em] rounded-full bg-[#D93829]"
+                        />
+                      </span>
+                      NG
+                    </span>
+                  ) : (
+                    line
+                  )}
+                </span>
+              ))}
+            </div>
           ))}
-        </div>
-
-        {/* Response Box */}
-        <div className="p-3 rounded-xl bg-[#121319] border border-[rgba(214,185,154,0.08)]">
-          <p className="font-mono text-xs text-[#F0EAE3]/90 leading-relaxed">
-            {intelPrompts[activeIntel].answer}
-          </p>
         </div>
       </div>
     </section>

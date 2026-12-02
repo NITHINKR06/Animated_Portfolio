@@ -18,8 +18,9 @@ interface ProjectBinderProps {
 /* ── timeline (scroll units) ─────────────────────────────────────────────
    0 .. 1.4     cover opens, first vellum turns
    1.4 + i*1.1  "stop" for project i (page i is on the right)
-   after last   archive page is revealed                                      */
-const TOTAL_UNITS = 8.2;
+   after last   archive plate shows briefly, then back cover swings shut
+                and the closed binder settles before scrolling down          */
+const TOTAL_UNITS = 9.55;
 const STOP_OFFSET = 1.4;
 const STOP_STEP = 1.1;
 const SHEET_Z = 2; // depth between sheets, in --k units (keeps the stack deterministic)
@@ -312,7 +313,11 @@ export function ProjectBinder({
     [N, scrollToUnit],
   );
 
-  /* when each sheet turns: [0]=cover, [1+2i]=vellum, [2+2i]=paper, [last]=archive (never turns) */
+  const lastTurnEnd = STOP_OFFSET + (N - 1) * STOP_STEP + 0.05 + 0.78;
+  const closeTurnStart = lastTurnEnd + 0.22; // ~7.95
+  const closeTurnEnd = closeTurnStart + 0.92; // ~8.87
+
+  /* when each sheet turns: [0]=cover, [1+2i]=vellum, [2+2i]=paper, [last]=back cover closing */
   const sheetWindows = useMemo(() => {
     const windows: { start: number; end: number }[] = [];
     windows.push({ start: 0.08, end: 0.96 });
@@ -323,11 +328,9 @@ export function ProjectBinder({
       const pStart = STOP_OFFSET + i * STOP_STEP + 0.05;
       windows.push({ start: pStart, end: pStart + 0.78 });
     }
-    windows.push({ start: 99, end: 100 });
+    windows.push({ start: closeTurnStart, end: closeTurnEnd });
     return windows;
-  }, [N]);
-
-  const lastTurnEnd = STOP_OFFSET + (N - 1) * STOP_STEP + 0.05 + 0.78;
+  }, [N, closeTurnStart, closeTurnEnd]);
 
   useEffect(() => {
     if (isMobile) return;
@@ -349,20 +352,26 @@ export function ProjectBinder({
 
     const applyPose = (t: number) => {
       const open = windowEase(t, 0.05, 0.92);
+      const close = windowEase(t, closeTurnStart + 0.06, closeTurnEnd + 0.14);
 
       const frame = frameRef.current;
       if (frame) {
-        // closed: only the cover is on screen, shifted so it sits centred and tilted on the desk
-        frame.style.setProperty('--sh', `${(-23 * (1 - open)).toFixed(2)}%`);
-        frame.style.setProperty('--sc', (0.84 + 0.16 * open).toFixed(4));
-        frame.style.setProperty('--rot', `${(-9 * (1 - open)).toFixed(2)}deg`);
+        // closed start: right cover centered & tilted (-23%, -9deg);
+        // closed end: left stack centered & tilted (+23%, +9deg)
+        frame.style.setProperty('--sh', `${(-23 * (1 - open) + 23 * close).toFixed(2)}%`);
+        frame.style.setProperty('--sc', (0.84 + 0.16 * open - 0.16 * close).toFixed(4));
+        frame.style.setProperty('--rot', `${(-9 * (1 - open) + 9 * close).toFixed(2)}deg`);
       }
       if (stageRef.current) {
-        stageRef.current.style.setProperty('--rx', `${(18 - 10 * open).toFixed(2)}deg`);
-        stageRef.current.style.setProperty('--lo', clamp((open - 0.45) * 2).toFixed(3));
+        stageRef.current.style.setProperty('--rx', `${(18 - 10 * open + 10 * close).toFixed(2)}deg`);
+        const leftShadow = windowEase(t, 0.72, 0.98);
+        const rightShadow = 1 - windowEase(t, closeTurnStart, closeTurnStart + 0.28);
+        stageRef.current.style.setProperty('--lo', leftShadow.toFixed(3));
+        stageRef.current.style.setProperty('--ro', rightShadow.toFixed(3));
       }
       if (clipRef.current) {
-        clipRef.current.style.opacity = clamp(open * 1.5).toFixed(3);
+        const clipFadeOut = 1 - windowEase(t, lastTurnEnd - 0.1, closeTurnStart + 0.08);
+        clipRef.current.style.opacity = (clamp(open * 1.5) * clipFadeOut).toFixed(3);
       }
       if (progressBarRef.current) {
         const p = clamp((t - STOP_OFFSET) / Math.max(0.01, (N - 1) * STOP_STEP));
@@ -395,7 +404,7 @@ export function ProjectBinder({
       }
 
       const nextState: 'closed' | 'open' | 'finished' =
-        t < 0.75 ? 'closed' : t > lastTurnEnd - 0.1 ? 'finished' : 'open';
+        t < 0.75 ? 'closed' : t > closeTurnEnd - 0.08 ? 'finished' : 'open';
       if (nextState !== animRef.current.lastState) {
         animRef.current.lastState = nextState;
         setBinderState(nextState);
@@ -421,7 +430,7 @@ export function ProjectBinder({
     rafId = window.requestAnimationFrame(tick);
 
     return () => window.cancelAnimationFrame(rafId);
-  }, [N, sheetWindows, sheetCount, lastTurnEnd, isMobile]);
+  }, [N, sheetWindows, sheetCount, lastTurnEnd, closeTurnStart, closeTurnEnd, isMobile]);
 
   // arrow keys flip pages while the binder is pinned
   useEffect(() => {
@@ -435,15 +444,25 @@ export function ProjectBinder({
       if (rect.top > 0 || rect.bottom < window.innerHeight) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
-        jumpToProject(binderState === 'closed' ? 0 : activeIndex + 1);
+        if (binderState === 'closed') {
+          jumpToProject(0);
+        } else if (activeIndex < N - 1) {
+          jumpToProject(activeIndex + 1);
+        } else {
+          scrollToUnit(closeTurnEnd + 0.15);
+        }
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault();
-        jumpToProject(activeIndex - 1);
+        if (binderState === 'finished') {
+          jumpToProject(N - 1);
+        } else {
+          jumpToProject(activeIndex - 1);
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activeIndex, binderState, isMobile, jumpToProject]);
+  }, [activeIndex, binderState, closeTurnEnd, isMobile, jumpToProject, N, scrollToUnit]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
@@ -530,8 +549,8 @@ export function ProjectBinder({
               <button
                 type="button"
                 aria-label="Previous project page"
-                onClick={() => jumpToProject(activeIndex - 1)}
-                disabled={binderState !== 'closed' && activeIndex === 0}
+                onClick={() => (binderState === 'finished' ? jumpToProject(N - 1) : jumpToProject(activeIndex - 1))}
+                disabled={binderState === 'open' && activeIndex === 0}
                 className="flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(20,20,20,0.16)] bg-white/80 transition-colors hover:border-[#D93829] hover:text-[#D93829] disabled:opacity-35"
               >
                 <ChevronLeft size={14} />
@@ -544,8 +563,12 @@ export function ProjectBinder({
               <button
                 type="button"
                 aria-label="Next project page"
-                onClick={() => (binderState === 'closed' ? jumpToProject(0) : jumpToProject(activeIndex + 1))}
-                disabled={binderState !== 'closed' && activeIndex >= N - 1}
+                onClick={() => {
+                  if (binderState === 'closed') jumpToProject(0);
+                  else if (activeIndex < N - 1) jumpToProject(activeIndex + 1);
+                  else scrollToUnit(closeTurnEnd + 0.15);
+                }}
+                disabled={binderState === 'finished'}
                 className="flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(20,20,20,0.16)] bg-white/80 transition-colors hover:border-[#D93829] hover:text-[#D93829] disabled:opacity-35"
               >
                 <ChevronRight size={14} />
@@ -577,9 +600,6 @@ export function ProjectBinder({
             <div ref={stageRef} className="rbk-stage">
               <div className="rbk-floor rbk-floor-r" />
               <div className="rbk-floor rbk-floor-l" />
-
-              {/* static back cover under the right-hand stack */}
-              <div className="rbk-backplate rbk-metal" />
 
               {/* rings: back arc sits under every sheet */}
               <div className="rbk-rings rbk-rings-back" aria-hidden="true">
@@ -797,39 +817,49 @@ export function ProjectBinder({
                 );
               })}
 
-              {/* LAST SHEET — archive page, revealed once the final project turns */}
-              {/* <div
+              {/* LAST SHEET — brushed-metal back cover; sits under right pages, then swings shut onto left stack */}
+              <div
                 ref={(el) => {
                   sheetRefs.current[sheetCount - 1] = el;
                 }}
-                className="rbk-sh rbk-paper"
+                className="rbk-sh rbk-plate"
               >
-                <div className="rbk-face rf1 rbk-pp rbk-holes">
-                  <div className="absolute inset-0 flex flex-col justify-between p-[calc(72*var(--k))] pl-[calc(110*var(--k))]">
-                    <span className="font-mono text-[calc(21*var(--k))] uppercase tracking-[0.18em] text-[rgba(20,20,20,0.5)]">
+                <span className="rbk-ss" />
+                <div className="rbk-face rf1 rbk-metal">
+                  <div className="flex h-full flex-col justify-between p-[calc(74*var(--k))] pl-[calc(94*var(--k))] text-[#141414]">
+                    <span className="font-mono text-[calc(21*var(--k))] uppercase tracking-[0.18em] text-[rgba(20,20,20,0.52)]">
                       END OF FLAGSHIP SELECTION
                     </span>
                     <div>
                       <p
                         className="font-black uppercase leading-[0.88] tracking-[-0.02em] text-[#141414]"
-                        style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif", fontSize: 'calc(120 * var(--k))' }}
+                        style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif", fontSize: 'calc(108 * var(--k))' }}
                       >
                         WANT TO INSPECT ALL {allCount} BUILDS?
                       </p>
                       <button
                         type="button"
                         onClick={onOpenArchive}
-                        className="mt-[calc(36*var(--k))] inline-flex items-center gap-[calc(14*var(--k))] rounded-full bg-[#141414] px-[calc(38*var(--k))] py-[calc(20*var(--k))] font-mono text-[calc(23*var(--k))] font-semibold text-[#F4F1EA] transition-colors hover:bg-[#D93829]"
+                        className="mt-[calc(32*var(--k))] inline-flex items-center gap-[calc(14*var(--k))] rounded-full bg-[#141414] px-[calc(38*var(--k))] py-[calc(20*var(--k))] font-mono text-[calc(22*var(--k))] font-semibold text-[#F4F1EA] transition-colors hover:bg-[#D93829]"
                       >
                         <Layers className="h-[calc(24*var(--k))] w-[calc(24*var(--k))] text-[#D93829]" />
                         <span>Open Full Archive ({allCount})</span>
                       </button>
                     </div>
-                    <span className="font-mono text-[calc(20*var(--k))] text-[rgba(20,20,20,0.55)]">NITHIN K R // PORTFOLIO ARCHIVE</span>
+                    <span className="font-mono text-[calc(20*var(--k))] text-[rgba(20,20,20,0.55)]">
+                      NITHIN K R // PORTFOLIO ARCHIVE
+                    </span>
                   </div>
                 </div>
-                <div className="rbk-face rb2 rbk-pp rbk-pp-back rbk-holes-left" />
-              </div> */}
+                <div className="rbk-face rb2 rbk-metal">
+                  <div className="rbk-cv-label" style={{ left: 'auto', right: 'calc(58 * var(--k))' }}>
+                    NITHIN K R · ENGINEERING ARCHIVE
+                  </div>
+                  <div className="rbk-cv-brand" style={{ right: 'auto', left: 'calc(58 * var(--k))' }}>
+                    NKR.
+                  </div>
+                </div>
+              </div>
 
               {/* rings: front arc + grommets sit above every sheet */}
               <div className="rbk-rings rbk-rings-front" aria-hidden="true">

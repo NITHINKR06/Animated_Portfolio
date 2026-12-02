@@ -62,27 +62,32 @@
   will-change: transform;
 }
 
-/* soft contact shadows: one hugging each half so nothing shows when the binder is closed */
+/* soft contact shadows: diffused desk shadow that only appears while a cover actually rests on that side */
 .rbk-floor {
   position: absolute;
-  top: 50%;
-  width: calc(1010 * var(--k));
-  height: calc(1408 * var(--k));
-  margin-top: calc(-704 * var(--k));
-  border-radius: calc(44 * var(--k));
-  box-shadow:
-    0 calc(54 * var(--k)) calc(96 * var(--k)) calc(-18 * var(--k)) rgba(40, 32, 20, 0.36),
-    0 calc(10 * var(--k)) calc(22 * var(--k)) rgba(40, 32, 20, 0.16);
+  top: 52%;
+  width: calc(960 * var(--k));
+  height: calc(1340 * var(--k));
+  margin-top: calc(-670 * var(--k));
+  border-radius: calc(60 * var(--k));
+  background: radial-gradient(
+    ellipse at 50% 54%,
+    rgba(32, 24, 14, 0.22) 0%,
+    rgba(32, 24, 14, 0.12) 56%,
+    rgba(32, 24, 14, 0) 82%
+  );
+  filter: blur(calc(28 * var(--k)));
   transform: translateZ(calc(-30 * var(--k)));
   pointer-events: none;
 }
 
 .rbk-floor-r {
-  left: calc(50% + 23 * var(--k));
+  left: calc(50% + 48 * var(--k));
+  opacity: var(--ro, 1);
 }
 
 .rbk-floor-l {
-  left: calc(50% - 1033 * var(--k));
+  left: calc(50% - 1008 * var(--k));
   opacity: var(--lo, 0);
 }
 
